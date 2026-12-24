@@ -23,6 +23,7 @@ rm -rf armbian/userpatches
 mkdir -p armbian/userpatches/aircast-pi-gen/stage2/04-cloud-init
 cp -a userpatches/. armbian/userpatches/
 cp -a "$PI_GEN/stage3" armbian/userpatches/aircast-pi-gen/
+rm -r armbian/userpatches/aircast-pi-gen/stage3/13-install-hailo-detect
 cp -a "$PI_GEN/stage2/04-cloud-init/files" armbian/userpatches/aircast-pi-gen/stage2/04-cloud-init/
 
 docker run --rm --privileged ghcr.io/armbian/docker-armbian-build:armbian-ubuntu-noble-latest sh -c \
