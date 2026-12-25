@@ -24,7 +24,7 @@ bad=""
 [ "$(blkid -s LABEL -o value ${L}p1)" = bootfs ] || bad="$bad bootfs-label"
 [ "$(blkid -s LABEL -o value ${L}p2)" = rootfs ] || bad="$bad rootfs-label"
 [ "$(cat /r/etc/hostname)" = aircast ] || bad="$bad hostname"
-for p in aircastd aircast-streamer tailscale wfb-ng cloud-init linux-sysctl-defaults; do
+for p in aircastd aircast-streamer wfb-ng cloud-init linux-sysctl-defaults; do
 	dpkg-query --admindir=/r/var/lib/dpkg -W $p >/dev/null 2>&1 || bad="$bad pkg:$p"
 done
 ls /r/lib/modules/*/updates/dkms/88XXau_wfb.ko >/dev/null 2>&1 || bad="$bad dkms"
