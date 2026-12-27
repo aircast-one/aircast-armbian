@@ -28,6 +28,8 @@ for p in aircastd cloud-init linux-sysctl-defaults; do
 	dpkg-query --admindir=/r/var/lib/dpkg -W $p >/dev/null 2>&1 || bad="$bad pkg:$p"
 done
 [ -e /b/uInitrd ] || bad="$bad uInitrd"
+grep -q "^Provides:.*linux-headers-armbian" /r/usr/share/aircast/apt/Packages || bad="$bad headers-package"
+ls -d /r/usr/src/linux-headers-* >/dev/null 2>&1 && bad="$bad headers-installed"
 cat /b/armbianEnv.txt /b/extlinux/extlinux.conf 2>/dev/null | grep -q "cfg80211.ieee80211_regdom=" || bad="$bad regdom"
 grep -q "\"distribution\": \"$2\"" /r/etc/aircast-release.json || bad="$bad distribution"
 [ -z "$4" ] || grep -q "\"aircastd_version\": \"$4\"" /r/etc/aircast-release.json || bad="$bad aircastd"
