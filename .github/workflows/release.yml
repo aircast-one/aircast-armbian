@@ -12,7 +12,7 @@ on:
         required: false
         type: string
       boards:
-        description: 'Boards to build, space separated (empty = all)'
+        description: 'Boards to build, space separated (empty = all 64-bit boards; bananapim2zero only when named)'
         required: false
         type: string
 
@@ -46,7 +46,7 @@ jobs:
         env:
           PICKED: ${{ inputs.boards }}
         run: |
-          all="radxa-zero3 orangepi3b orangepi5 orangepi5-max orangepi5-plus orangepi5-ultra orangepi5pro radxa-e25 radxa-e52c rock-3a rock-3c rock-5-itx rock-5a rock-5b rock-5b-plus rock-5c rock-5t bananapim7 bananapir2pro bananapim5 bananapim2pro bananapim2s bananapicm4io bananapim4zero bananapim4berry bananapim64 bananapim2zero"
+          all="radxa-zero3 orangepi3b orangepi5 orangepi5-max orangepi5-plus orangepi5-ultra orangepi5pro radxa-e25 radxa-e52c rock-3a rock-3c rock-5-itx rock-5a rock-5b rock-5b-plus rock-5c rock-5t bananapim7 bananapir2pro bananapim5 bananapim2pro bananapim2s bananapicm4io bananapim4zero bananapim4berry bananapim64"
           echo "boards=$(printf '%s\n' ${PICKED:-$all} | jq -Rnc '[inputs | select(length > 0)]')" >> "$GITHUB_OUTPUT"
 
       - name: Create the release
