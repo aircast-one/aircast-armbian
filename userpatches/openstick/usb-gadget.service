@@ -1,0 +1,13 @@
+[Unit]
+Description=USB network and serial console to the host the stick is plugged into
+Requires=sys-kernel-config.mount
+After=sys-kernel-config.mount systemd-modules-load.service
+Before=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/aircast-usb-gadget
+
+[Install]
+WantedBy=multi-user.target
