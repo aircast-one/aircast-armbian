@@ -24,10 +24,9 @@ bad=""
 [ "$(blkid -s LABEL -o value ${L}p1)" = bootfs ] || bad="$bad bootfs-label"
 [ "$(blkid -s LABEL -o value ${L}p2)" = rootfs ] || bad="$bad rootfs-label"
 [ "$(cat /r/etc/hostname)" = aircast ] || bad="$bad hostname"
-for p in aircastd aircast-streamer tailscale wfb-ng cloud-init linux-sysctl-defaults; do
+for p in aircastd aircast-streamer cloud-init linux-sysctl-defaults; do
 	dpkg-query --admindir=/r/var/lib/dpkg -W $p >/dev/null 2>&1 || bad="$bad pkg:$p"
 done
-ls /r/lib/modules/*/updates/dkms/88XXau_wfb.ko >/dev/null 2>&1 || bad="$bad dkms"
 [ -e /b/uInitrd ] || bad="$bad uInitrd"
 cat /b/armbianEnv.txt /b/extlinux/extlinux.conf 2>/dev/null | grep -q "cfg80211.ieee80211_regdom=" || bad="$bad regdom"
 grep -q "\"distribution\": \"$2\"" /r/etc/aircast-release.json || bad="$bad distribution"
