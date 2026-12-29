@@ -37,6 +37,8 @@ grep -q "\"distribution\": \"$2\"" /r/etc/aircast-release.json || bad="$bad dist
 [ -z "$4" ] || grep -q "\"aircastd_version\": \"$4\"" /r/etc/aircast-release.json || bad="$bad aircastd"
 grep -q "$3" /r/etc/aircast/oauth.json || bad="$bad issuer"
 [ -L /r/etc/systemd/system/local-fs.target.wants/boot-firmware.mount ] || bad="$bad boot-firmware"
+grep -qx "OPENSSHD_REGENERATE_HOST_KEYS=false" /r/etc/default/armbian-firstrun || bad="$bad firstrun-host-keys"
+! ls /r/etc/ssh/ssh_host_* >/dev/null 2>&1 || bad="$bad baked-host-keys"
 [ -z "$K" ] || umount /k; umount /r /b; losetup -d $L
 [ -z "$bad" ] || { echo "MISSING:$bad"; exit 1; }
 echo "image ok"' _ "$(basename "$img")" "$distribution" "$issuer" "$aircastd"
