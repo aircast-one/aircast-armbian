@@ -1,0 +1,12 @@
+[connection]
+id=usb
+uuid=4cd7f8be-b99e-4447-af0b-7f628364f829
+type=ethernet
+interface-name=usb0
+
+[ipv4]
+address1=10.55.0.1/24
+method=shared
+
+[ipv6]
+method=disabled
